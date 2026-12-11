@@ -225,7 +225,7 @@ em { font-style: italic; }
 .hero-inner {
   height: 100%;
   display: grid;
-  grid-template-rows: 1fr auto auto;
+  grid-template-rows: 1fr auto;
   padding: 104px var(--gutter) 28px;
 }
 
@@ -262,7 +262,7 @@ em { font-style: italic; }
   align-items: flex-end;
   justify-content: space-between;
   gap: 32px;
-  padding-bottom: 28px;
+  padding-bottom: 8px;
 }
 .hero-copy {
   max-width: 400px;
@@ -272,21 +272,6 @@ em { font-style: italic; }
   color: var(--fg-dim);
 }
 
-.hero-foot {
-  display: flex; justify-content: space-between; align-items: center;
-  padding-top: 16px;
-  border-top: 1px solid var(--line);
-  color: var(--fg-faint);
-  opacity: 0;
-  animation: fade 1s var(--ease) 1.2s forwards;
-}
-.scroll-cue { display: inline-flex; align-items: center; gap: 10px; }
-.scroll-cue i { position: relative; width: 1px; height: 22px; background: var(--line-strong); overflow: hidden; }
-.scroll-cue i::after {
-  content: ""; position: absolute; left: 0; top: -100%; width: 100%; height: 100%;
-  background: var(--fg); animation: drip 1.8s var(--ease-in-out) infinite;
-}
-@keyframes drip { 0% { top: -100%; } 60%, 100% { top: 100%; } }
 
 /* ---------- Reveal utility ---------- */
 
