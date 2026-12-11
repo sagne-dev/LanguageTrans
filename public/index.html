@@ -3,65 +3,233 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Language Translation Tool</title>
+  <title>Babel — Translation Studio</title>
+  <meta name="description" content="Translate text between 55 languages, then copy it or hear it read aloud." />
+  <meta name="theme-color" content="#0a0a0a" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://videos.pexels.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <main class="app">
-    <header class="app-header">
-      <h1>🌐 Language Translator</h1>
-      <p class="subtitle">Type or paste text, pick your languages, and translate instantly.</p>
-    </header>
+  <a class="skip" href="#studio">Skip to translator</a>
 
-    <section class="lang-bar">
-      <label class="lang-select">
-        <span>From</span>
-        <select id="sourceLang" aria-label="Source language"></select>
-      </label>
-
-      <button id="swapBtn" class="icon-btn swap" title="Swap languages" aria-label="Swap languages">⇄</button>
-
-      <label class="lang-select">
-        <span>To</span>
-        <select id="targetLang" aria-label="Target language"></select>
-      </label>
-    </section>
-
-    <section class="panels">
-      <div class="panel">
-        <textarea id="inputText" placeholder="Enter text to translate…" maxlength="5000" autofocus></textarea>
-        <div class="panel-footer">
-          <div class="actions">
-            <button id="speakInputBtn" class="icon-btn" title="Listen" aria-label="Listen to input">🔊</button>
-            <button id="clearBtn" class="icon-btn" title="Clear" aria-label="Clear input">✕</button>
-          </div>
-          <span id="charCount" class="muted">0 / 5000</span>
-        </div>
-      </div>
-
-      <div class="panel output">
-        <div id="outputText" class="output-text placeholder" aria-live="polite">Translation will appear here</div>
-        <div class="panel-footer">
-          <div class="actions">
-            <button id="speakOutputBtn" class="icon-btn" title="Listen" aria-label="Listen to translation" disabled>🔊</button>
-            <button id="copyBtn" class="icon-btn" title="Copy" aria-label="Copy translation" disabled>📋</button>
-          </div>
-          <span id="detected" class="muted"></span>
-        </div>
-      </div>
-    </section>
-
-    <div class="translate-row">
-      <button id="translateBtn" class="primary-btn">Translate</button>
-      <span class="muted hint">or press <kbd>Ctrl</kbd> + <kbd>Enter</kbd></span>
+  <!-- ============ NAV ============ -->
+  <header class="nav" id="nav">
+    <a href="#top" class="wordmark" aria-label="Babel home">Babel<sup>®</sup></a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#studio">Studio</a>
+      <a href="#languages">Languages</a>
+      <a href="#about">About</a>
+    </nav>
+    <div class="nav-meta">
+      <span class="live"><i></i><span id="navProvider">Online</span></span>
+      <a href="#studio" class="btn btn-ghost">Translate</a>
     </div>
+  </header>
 
-    <p id="status" class="status" role="status"></p>
+  <main id="top">
+    <!-- ============ HERO ============ -->
+    <section class="hero" aria-label="Introduction">
+      <div class="hero-media" aria-hidden="true">
+        <video
+          class="hero-video"
+          id="heroVideo"
+          muted
+          loop
+          playsinline
+          preload="auto"
+          poster="https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=2400&q=80&auto=format"
+          data-src-hd="https://videos.pexels.com/video-files/1851190/1851190-hd_1920_1080_25fps.mp4"
+          data-src-sd="https://videos.pexels.com/video-files/1851190/1851190-hd_1280_720_25fps.mp4"
+        ></video>
+        <div class="hero-shade"></div>
+      </div>
+      <div class="grain" aria-hidden="true"></div>
 
-    <footer class="muted footer">Powered by <span id="provider">…</span></footer>
+      <div class="hero-inner">
+        <div class="hero-top mono">
+          <span>(01)</span>
+          <span>Translation studio</span>
+          <span class="hide-sm">55 languages, one interface</span>
+          <span class="hide-sm" id="clock">—</span>
+        </div>
+
+        <h1 class="hero-title">
+          <span class="line"><span>Speak once.</span></span>
+          <span class="line"><span>Be heard in</span></span>
+          <span class="line"><span class="rotator" id="rotator" aria-live="off"><em>español</em></span></span>
+        </h1>
+
+        <div class="hero-bottom">
+          <p class="hero-copy reveal-up">
+            Type a sentence and pick a language. Babel translates it in a second, then reads it aloud in a native voice.
+          </p>
+          <a href="#studio" class="btn btn-primary magnetic reveal-up">
+            <span>Start translating</span>
+            <span class="btn-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18"><path d="M7 17L17 7M17 7H8M17 7v9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+          </a>
+        </div>
+
+        <div class="hero-foot mono">
+          <span class="scroll-cue"><i></i>Scroll</span>
+          <span class="credit">Footage — Ingrid / Pexels</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ MARQUEE ============ -->
+    <section class="marquee-band" id="languages" aria-label="Supported languages">
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee-track" id="marqueeA"></div>
+      </div>
+      <div class="marquee reverse outline" aria-hidden="true">
+        <div class="marquee-track" id="marqueeB"></div>
+      </div>
+      <p class="sr-only">Supports 55 languages including Spanish, French, Japanese, Amharic, Arabic, Hindi and Swahili.</p>
+    </section>
+
+    <!-- ============ STUDIO ============ -->
+    <section class="studio" id="studio" aria-labelledby="studioTitle">
+      <div class="section-head">
+        <span class="mono label reveal-up">(02) — The studio</span>
+        <h2 id="studioTitle" class="display reveal-up">Translate anything,<br /><em>instantly.</em></h2>
+      </div>
+
+      <div class="console reveal-up" id="console">
+        <div class="console-bar">
+          <div class="picker" data-role="source">
+            <button class="picker-btn" id="sourceBtn" aria-haspopup="listbox" aria-expanded="false">
+              <span class="mono picker-kicker">From</span>
+              <span class="picker-value" id="sourceLabel">Detect language</span>
+              <svg class="chev" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            </button>
+          </div>
+
+          <button class="swap" id="swapBtn" aria-label="Swap languages" title="Swap languages">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7 7h12l-3-3M17 17H5l3 3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+
+          <div class="picker" data-role="target">
+            <button class="picker-btn" id="targetBtn" aria-haspopup="listbox" aria-expanded="false">
+              <span class="mono picker-kicker">To</span>
+              <span class="picker-value" id="targetLabel">Spanish</span>
+              <svg class="chev" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- shared popover, positioned under whichever picker opened it -->
+        <div class="popover" id="popover" hidden>
+          <div class="popover-search">
+            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M20 20l-3.5-3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            <input id="langSearch" type="text" placeholder="Search languages" autocomplete="off" aria-label="Search languages" />
+          </div>
+          <ul class="lang-list" id="langList" role="listbox" tabindex="-1"></ul>
+        </div>
+
+        <div class="console-panes">
+          <div class="pane">
+            <textarea id="inputText" maxlength="5000" placeholder="Type or paste something…" aria-label="Text to translate"></textarea>
+            <div class="pane-foot">
+              <div class="tools">
+                <button class="tool" id="speakInputBtn" aria-label="Listen to original" data-tip="Listen">
+                  <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 10v4h4l5 4V6L8 10H4z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M16.5 8.5a5 5 0 010 7M19 6a8.5 8.5 0 010 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                </button>
+                <button class="tool" id="clearBtn" aria-label="Clear text" data-tip="Clear">
+                  <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                </button>
+              </div>
+              <span class="mono count" id="charCount">0 / 5000</span>
+            </div>
+          </div>
+
+          <div class="pane pane-out">
+            <div class="output is-empty" id="outputText" aria-live="polite">Your translation will appear here.</div>
+            <div class="pane-foot">
+              <div class="tools">
+                <button class="tool" id="speakOutputBtn" aria-label="Listen to translation" data-tip="Listen" disabled>
+                  <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 10v4h4l5 4V6L8 10H4z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M16.5 8.5a5 5 0 010 7M19 6a8.5 8.5 0 010 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                </button>
+                <button class="tool" id="copyBtn" aria-label="Copy translation" data-tip="Copy" disabled>
+                  <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M16 8V6a2 2 0 00-2-2H6a2 2 0 00-2 2v8a2 2 0 002 2h2" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+                </button>
+              </div>
+              <span class="mono count" id="detected"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="console-action">
+          <p class="mono status" id="status" role="status"></p>
+          <div class="action-right">
+            <span class="mono kbd-hint hide-sm"><kbd>Ctrl</kbd><kbd>Enter</kbd></span>
+            <button class="btn btn-primary" id="translateBtn">
+              <span class="btn-label">Translate</span>
+              <span class="btn-arrow" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="history" id="history" hidden>
+        <span class="mono label">Recent</span>
+        <ul id="historyList"></ul>
+      </div>
+    </section>
+
+    <!-- ============ ABOUT ============ -->
+    <section class="about" id="about" aria-labelledby="aboutTitle">
+      <span class="mono label">(03) — Why Babel</span>
+      <h2 id="aboutTitle" class="statement" data-split>
+        Language shouldn’t be a wall. Babel turns any sentence into something the whole world can read, hear, and share.
+      </h2>
+
+      <div class="features">
+        <article class="feature reveal-up">
+          <span class="mono num">01</span>
+          <h3>Detects the language</h3>
+          <p>Paste text in any language. Babel recognises it, so you only choose where it’s going.</p>
+        </article>
+        <article class="feature reveal-up">
+          <span class="mono num">02</span>
+          <h3>Reads it aloud</h3>
+          <p>Hear the original or the translation in a native voice. Useful for checking pronunciation before you speak.</p>
+        </article>
+        <article class="feature reveal-up">
+          <span class="mono num">03</span>
+          <h3>Keeps your keys private</h3>
+          <p>Requests go through Babel’s own server. Your Google or Microsoft API key never reaches the browser.</p>
+        </article>
+      </div>
+    </section>
   </main>
 
-  <div id="toast" class="toast" role="alert"></div>
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="footer-top">
+      <p class="display footer-cta">Have something<br />to <em>say?</em></p>
+      <a href="#studio" class="btn btn-primary magnetic">
+        <span>Open the studio</span>
+        <span class="btn-arrow" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18"><path d="M7 17L17 7M17 7H8M17 7v9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+      </a>
+    </div>
+    <div class="footer-mark" aria-hidden="true">Babel</div>
+    <div class="footer-bottom mono">
+      <span>© <span id="year"></span> Babel</span>
+      <span>Translations by <span id="provider">…</span></span>
+      <a href="#top">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <div class="toast mono" id="toast" role="alert"></div>
 
   <script src="app.js"></script>
 </body>
