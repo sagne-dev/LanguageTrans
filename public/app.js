@@ -30,7 +30,7 @@ const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").match
 let popoverOpen = null; // which language picker is open: "source" | "target" | null
 
 /* ==========================================================================
-   Hero: video, clock, rotating word, scroll parallax
+   Hero: video, rotating word, scroll parallax
    ========================================================================== */
 
 (function heroVideo() {
@@ -54,17 +54,6 @@ let popoverOpen = null; // which language picker is open: "source" | "target" | 
   v.addEventListener("error", markReady, { once: true });
   // If the CDN is slow, fall back to showing the poster after a bit.
   setTimeout(markReady, 2500);
-})();
-
-(function clock() {
-  const el = $("clock");
-  if (!el) return;
-  const tick = () => {
-    const d = new Date();
-    el.textContent = d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) + " Local";
-  };
-  tick();
-  setInterval(tick, 15000);
 })();
 
 (function rotator() {
@@ -573,17 +562,56 @@ inputText.addEventListener("keydown", (e) => {
   }
 });
 
-$("year").textContent = new Date().getFullYear();
+/* ==========================================================================
+   Footer: giant greeting that cycles languages and always fills the width
+   ========================================================================== */
 
-fetch("/api/provider")
-  .then((r) => r.json())
-  .then((d) => {
-    $("provider").textContent = d.provider;
-    $("navProvider").textContent = "Online";
-  })
-  .catch(() => {
-    $("provider").textContent = "an unavailable provider";
-    $("navProvider").textContent = "Offline";
+(function footerWord() {
+  const el = $("footerWord");
+  if (!el) return;
+  const mark = el.parentElement;
+  const words = ["Hello", "Hola", "Bonjour", "Ciao", "Merhaba", "ሰላም", "Olá", "Jambo", "Hallo", "Salut"];
+  let i = 0;
+
+  // Scale the font so the word spans the container edge to edge. "Hello" sets
+  // the maximum size and height, so shorter words never make the page jump.
+  const widthAt100 = (text) => {
+    const prev = el.textContent;
+    el.style.fontSize = "100px";
+    el.textContent = text;
+    const w = el.getBoundingClientRect().width;
+    el.textContent = prev;
+    return w;
+  };
+  const fit = () => {
+    const avail = mark.clientWidth * 0.98;
+    const maxFs = (avail / widthAt100(words[0])) * 100;
+    const fs = Math.min((avail / widthAt100(el.textContent)) * 100, maxFs);
+    el.style.fontSize = `${fs}px`;
+    mark.style.height = `${maxFs * 0.82}px`;
+  };
+  document.fonts?.ready.then(fit);
+  window.addEventListener("resize", fit);
+  fit();
+
+  if (reduceMotion) return;
+  const io2 = new IntersectionObserver(([e]) => {
+    if (e.isIntersecting && !footerWord.timer) {
+      footerWord.timer = setInterval(() => {
+        el.classList.add("out");
+        setTimeout(() => {
+          i = (i + 1) % words.length;
+          el.textContent = words[i];
+          fit();
+          el.classList.remove("out");
+        }, 450);
+      }, 2400);
+    } else if (!e.isIntersecting && footerWord.timer) {
+      clearInterval(footerWord.timer);
+      footerWord.timer = null;
+    }
   });
+  io2.observe(mark);
+})();
 
 updateCount();
