@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Language Translation Tool</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="app-header">
+      <h1>🌐 Language Translator</h1>
+      <p class="subtitle">Type or paste text, pick your languages, and translate instantly.</p>
+    </header>
+
+    <section class="lang-bar">
+      <label class="lang-select">
+        <span>From</span>
+        <select id="sourceLang" aria-label="Source language"></select>
+      </label>
+
+      <button id="swapBtn" class="icon-btn swap" title="Swap languages" aria-label="Swap languages">⇄</button>
+
+      <label class="lang-select">
+        <span>To</span>
+        <select id="targetLang" aria-label="Target language"></select>
+      </label>
+    </section>
+
+    <section class="panels">
+      <div class="panel">
+        <textarea id="inputText" placeholder="Enter text to translate…" maxlength="5000" autofocus></textarea>
+        <div class="panel-footer">
+          <div class="actions">
+            <button id="speakInputBtn" class="icon-btn" title="Listen" aria-label="Listen to input">🔊</button>
+            <button id="clearBtn" class="icon-btn" title="Clear" aria-label="Clear input">✕</button>
+          </div>
+          <span id="charCount" class="muted">0 / 5000</span>
+        </div>
+      </div>
+
+      <div class="panel output">
+        <div id="outputText" class="output-text placeholder" aria-live="polite">Translation will appear here</div>
+        <div class="panel-footer">
+          <div class="actions">
+            <button id="speakOutputBtn" class="icon-btn" title="Listen" aria-label="Listen to translation" disabled>🔊</button>
+            <button id="copyBtn" class="icon-btn" title="Copy" aria-label="Copy translation" disabled>📋</button>
+          </div>
+          <span id="detected" class="muted"></span>
+        </div>
+      </div>
+    </section>
+
+    <div class="translate-row">
+      <button id="translateBtn" class="primary-btn">Translate</button>
+      <span class="muted hint">or press <kbd>Ctrl</kbd> + <kbd>Enter</kbd></span>
+    </div>
+
+    <p id="status" class="status" role="status"></p>
+
+    <footer class="muted footer">Powered by <span id="provider">…</span></footer>
+  </main>
+
+  <div id="toast" class="toast" role="alert"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

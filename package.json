@@ -1,0 +1,13 @@
+{
+  "name": "language-translation-tool",
+  "version": "1.0.0",
+  "description": "Web-based language translation tool using Google Translate, Microsoft Translator, or the free MyMemory API",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=20.12"
+  },
+  "license": "MIT"
+}
